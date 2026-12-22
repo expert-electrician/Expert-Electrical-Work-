@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expert Electrician</title>
+<meta name="claude:search" content="Expert Electrician: a light blue and white dashboard app for electricians. Add your profile, enter site and customer details, pick rooms, count switch boards, sockets, fans and bulbs, and get a material list to save or export as PDF.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#e9f3fc;--sh:#f6faff;--card:#fff;--tx:#0e2740;--mu:#6b8299;--p:#2b9bf0;--p2:#6cc4ff;--pd:#0f5ea8;--dk:#0b4a85;--soft:#e3f1ff;--bar:#9ad0f8;--bd:#dcebf9;--ok:#12a36b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;line-height:1.45}
+button{font-family:inherit}
+.app{display:flex;gap:14px;max-width:1300px;margin:0 auto;padding:12px}
+aside{display:none}
+main{flex:1;min-width:0}
+.bar{display:flex;align-items:center;gap:10px;background:var(--sh);border-radius:26px;padding:10px 12px;margin-bottom:12px}
+.srch{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:22px;padding:0 14px;color:var(--mu);min-width:0}
+.srch input{border:0;outline:0;background:none;padding:11px 0;font-size:15px;width:100%;color:var(--tx)}
+.ib{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--pd);position:relative;flex:none}
+.bk{border:0;cursor:pointer;font-size:16px}
+.dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:#f0506e}
+.usr{display:flex;align-items:center;gap:8px;flex:none}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.usr div{line-height:1.2;display:none}.usr small{color:var(--mu)}
+.page{background:var(--sh);border-radius:26px;padding:16px}
+.hd{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:28px;margin:0}.sub{color:var(--mu);margin:2px 0 0;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:0;border-radius:30px;padding:12px 20px;font-size:15px;font-weight:700;background:var(--pd);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.pill.o{background:transparent;color:var(--pd);border:1.5px solid var(--pd)}
+.pill.w{width:100%;margin-top:8px;padding:14px}
+.card{background:var(--card);border-radius:24px;padding:16px;min-width:0}
+.card h3{font-size:16px;margin:0 0 10px}
+.g{display:grid;gap:12px;margin-bottom:12px}
+.stats{grid-template-columns:1fr 1fr}
+.stat{padding:16px;min-height:120px}.stat span{font-size:14px}.stat b{display:block;font-size:40px;margin-top:6px;line-height:1.1}
+.stat.h{background:linear-gradient(160deg,var(--dk),var(--p2));color:#fff}.stat.h small{display:block;margin-top:6px;font-size:12px;opacity:.95}
+.mid,.bot{grid-template-columns:1fr}
+.pf{cursor:pointer;overflow:hidden}.pf img,.pfb img{width:100%;height:100%;object-fit:cover}.usr{cursor:pointer}
+.pfb{width:110px;height:110px;border-radius:50%;margin:0 auto;background:var(--soft);color:var(--p);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}
+.rem{position:relative}.rem .radd{position:absolute;top:8px;right:8px;border:0;background:none;box-shadow:none}
+.rdone{background:none;border:0;color:var(--p);font:inherit;padding:8px;cursor:pointer}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;padding:12px 20px;box-sizing:border-box;z-index:50;overscroll-behavior:contain;touch-action:none;transition:padding .2s}.pop .card{width:100%;max-width:340px;margin:auto;max-height:100%;overflow:auto;touch-action:pan-y}
+.rem .big{font-size:22px;font-weight:800;margin:8px 0 2px}
+.in{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:14px;font-size:15px;background:#f8fbff;color:var(--tx);margin-top:6px}
+.in:focus{outline:2px solid var(--p2)}
+.tel{display:flex;gap:8px;align-items:stretch}.tel .cc{margin-top:6px;padding:0 12px;display:flex;align-items:center;border:1px solid var(--bd);border-radius:14px;background:var(--soft);color:var(--pd);font-weight:700;font-size:15px}.tel .in{flex:1;min-width:0}
+.er{display:block;color:#d62828;font-size:13px;min-height:0;margin-top:4px}
+label{font-size:14px;color:var(--mu);display:block;margin:10px 0 2px}
+.cl{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.cl .av{width:38px;height:38px;font-size:15px;flex:none}.cl small{color:var(--mu)}
+.cl .t{flex:1;min-width:0}.cl .t b,.cl .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg{border:0;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--pd)}
+.tg.d{background:#dff6ec;color:var(--ok)}
+.x{border:0;background:none;color:var(--mu);cursor:pointer;padding:6px;font-size:15px}
+.gw{text-align:center}.gw svg{width:230px;max-width:100%}
+
+.row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}.row i.ri{color:var(--p);width:26px}
+.st{display:flex;align-items:center;gap:10px}
+.st button{width:40px;height:40px;border:0;background:none;color:var(--pd);font-size:13px;cursor:pointer}
+.st b{min-width:26px;text-align:center;font-size:18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px}
+.tabs button{flex:none;padding:9px 14px;border-radius:22px;border:0;background:#fff;color:var(--tx);cursor:pointer}
+.tabs button.a{background:var(--pd);color:#fff;font-weight:700}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 6px;border-bottom:1px solid var(--bd);text-align:left;font-size:15px}
+th{background:var(--soft);color:var(--pd)}td.n,th.n{text-align:right}
+.dd{border:1px solid var(--bd);border-radius:10px;background:none;color:var(--tx);font:inherit;padding:9px 12px;min-width:140px;display:flex;justify-content:center;align-items:center;text-align:center;cursor:pointer}
+.ddl{border:1px solid var(--bd);border-radius:10px;margin:4px 0 8px}
+.ddl button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-bottom:1px solid var(--bd);background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.ddl button:last-child{border:0}.ddl button.a{background:var(--soft);font-weight:700}.ddl .pl{width:32px;height:32px}
+.skip{display:block;margin:4px 0 0 36px;padding:3px 9px;border:1px solid var(--bd);border-radius:8px;background:none;color:var(--mu);font:inherit;font-size:12px;cursor:pointer}.skip.a{background:var(--soft);color:var(--pd);font-weight:700}.toast .skip{margin:8px auto 0}
+.row .ri{display:inline-block;width:32px;text-align:left;vertical-align:middle}
+@keyframes dd{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0;transform:translateY(-12px)}to{opacity:1;max-height:90px}}
+.md.nw{animation:dd .4s ease;overflow:hidden}
+@keyframes dd2{from{opacity:1;max-height:90px}to{opacity:0;max-height:0;padding-top:0;padding-bottom:0}}
+.md.cl{animation:dd2 .26s ease forwards;overflow:hidden}
+.md select{width:auto;min-width:140px;margin:0}
+.sz td{padding-left:28px;color:var(--mu);font-size:14px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.ch h3{margin:0}.ch .tg{padding:8px 12px;flex:none}
+.tabs{padding:6px 0 14px;scroll-snap-type:x mandatory;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 calc((100% - 12px)/3);min-width:0;padding:11px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;scroll-snap-align:start;transition:background .25s,box-shadow .25s,opacity .25s;opacity:.7}
+.tabs button.a{box-shadow:0 4px 10px rgba(15,94,168,.35);opacity:1}
+@keyframes soL{to{opacity:0;transform:translateX(-45px)}}@keyframes soR{to{opacity:0;transform:translateX(45px)}}
+@keyframes siR{from{opacity:0;transform:translateX(45px)}}@keyframes siL{from{opacity:0;transform:translateX(-45px)}}
+.so-l{animation:soL .17s ease forwards}.so-r{animation:soR .17s ease forwards}.si-r{animation:siR .25s ease}.si-l{animation:siL .25s ease}
+.stp{font-weight:800;font-size:18px;color:var(--tx);margin:0}
+.ph{display:none}.bill{display:none}
+td.no,th.no{width:34px;text-align:center;color:var(--mu)}th.no{color:var(--pd)}
+table svg{height:18px;width:auto;vertical-align:middle}
+table svg.pl{width:calc(var(--w)*.15px);height:calc(var(--h)*.15px)}
+.toast{background:#e6f8f0;color:var(--ok);border-radius:14px;padding:10px;margin-top:8px;text-align:center;font-weight:600}
+.mu{color:var(--mu);font-size:14px}
+.ph{display:none}
+.who{text-align:right;line-height:1.2;cursor:pointer;max-width:120px;flex:none;overflow:hidden}.who small{display:block;color:var(--tx);font-size:13px;font-weight:800}.who b{display:block;color:var(--mu);font-size:11px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill,.tabs button,aside button{transition:background .25s,color .25s,transform .15s,box-shadow .25s}
+.pill:active,.tabs button:active,aside button:active,.st button:active{transform:scale(.94)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes arc{from{stroke-dasharray:0 100}}
+@keyframes dn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes lg{0%{transform:scale(.3) rotate(-25deg);opacity:0}60%{transform:scale(1.15) rotate(5deg);opacity:1}100%{transform:none;opacity:1}}
+@keyframes so{to{opacity:0;visibility:hidden}}
+.anim>*{animation:up .45s ease both}
+.anim>:nth-child(2){animation-delay:.07s}.anim>:nth-child(3){animation-delay:.14s}.anim>:nth-child(4){animation-delay:.21s}.anim>:nth-child(5){animation-delay:.28s}
+.anim .stat{animation:pop .5s ease both}.anim .stat:nth-child(2){animation-delay:.1s}.anim .stat:nth-child(3){animation-delay:.18s}.anim .stat:nth-child(4){animation-delay:.26s}
+.anim .gw path+path{animation:arc 1s ease .3s both}
+.bar{animation:dn .6s ease 1.3s both}aside{animation:up .6s ease 1.3s both}
+.er:not(:empty),#need:not(:empty),.zm{overflow:hidden;animation:erin .45s ease both}
+@keyframes erin{from{max-height:0;opacity:0;transform:translateY(-6px)}to{max-height:100px;opacity:1;transform:none}}
+#calc{position:fixed;inset:0;z-index:99;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:24px}
+#calc div{background:#fff;color:var(--pd);border-radius:24px;box-shadow:0 12px 36px rgba(15,94,168,.22);padding:26px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;animation:pop .3s ease both}
+#calc i{width:48px;height:48px;border-radius:50%;border:5px solid var(--soft);border-top-color:var(--p);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#splash{position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,var(--dk),var(--p2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:so .5s ease 1.7s forwards}
+#splash .lg{width:84px;height:84px;border-radius:26px;background:#fff;color:var(--pd);display:flex;align-items:center;justify-content:center;font-size:42px;animation:lg .9s ease both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#splash{display:none}}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}.usr div{display:block}}
+@media (min-width:900px){
+aside{display:flex;flex-direction:column;gap:6px;width:210px;flex:none;background:var(--sh);border-radius:26px;padding:16px 12px;height:calc(100vh - 24px);position:sticky;top:12px}
+aside .br{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--pd);padding:4px 8px 16px;font-size:16px}
+aside .br i{width:36px;height:36px;border-radius:12px;background:var(--pd);color:#fff;display:flex;align-items:center;justify-content:center}
+aside button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:12px 14px;border-radius:16px;font-size:15px;color:var(--mu);cursor:pointer;text-align:left}
+aside button.a{background:var(--pd);color:#fff;font-weight:700}
+.mid{grid-template-columns:1fr 1fr 1.3fr}
+}
+/* tap par chaukor highlight band, aur saaf click feedback */
+*{-webkit-tap-highlight-color:transparent}
+button,.pill,.cl,.who,.ib{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button:focus:not(:focus-visible){outline:none}
+button:active,.pill:active,.ib:active,.who:active,label.cl:active,div.cl:active{transform:scale(.96)!important}
+button,.pill,.ib,.who,label.cl,div.cl{transition:transform .18s ease,background .25s,color .25s,box-shadow .25s,opacity .25s!important}
+.zm{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;color:#d62828;font-size:13px}.zm span{min-width:0}.zm button{flex:none;border:0;background:none;color:#d62828;font:inherit;font-weight:800;text-decoration:underline;padding:2px 4px;cursor:pointer}.zm+.pill.w{margin-top:4px}
+@media print{@page{size:A4;margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+body{background:#fff;padding:0;font-size:12px}.np,aside,.bar,#splash{display:none!important}.app{display:block;padding:0;max-width:none}.page{background:#fff;padding:0;border-radius:0}
+.card{border:0;border-radius:0;padding:0;margin:0 0 10px!important}.card h3{font-size:14px;border-bottom:2px solid #0f5ea8;padding-bottom:4px;color:#0f5ea8}
+.ph{display:block}table{font-size:12px}td,th{padding:5px 6px}tr{break-inside:avoid}th{background:#e3f1ff!important}
+.bill{border:2px solid #0f5ea8;margin-bottom:12px}.bh{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;border-bottom:2px solid #0f5ea8}
+.bill .fm{font-size:22px;font-weight:800;color:#0f5ea8}.bill .ct{font-size:12px;color:#333;line-height:1.5;margin-top:4px}.bill .bt{text-align:right}.bill .tt{font-size:18px;font-weight:800;letter-spacing:1px}
+.bc{display:flex}.bc div{flex:1;padding:8px 14px;border-right:1px solid #9bb}.bc div:last-child{border:0}.bc span{display:block;font-size:11px;color:#666}.bc b{font-size:14px}
+.pl{max-width:100%}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="lg"><i class="fa-solid fa-bolt"></i></div><b style="font-size:22px">Expert Electrician</b><small style="opacity:.9">Smart material counter</small></div>
+<div class="app">
+<aside class="np" id="side"></aside>
+<main><div class="bar np" id="bar"></div><div class="page" id="app"></div></main>
+</div>
+<script>
+/* अपने बनाए SVG चित्र: पंखा, बल्ब, स्विच, सॉकेट */
+var ART={
+fan:'<g fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8h52M23 8q1 9 9 9t9-9M32 17v13"/><path d="M27 39L9 28q-5 0-6 5l21 10M37 39l18-11q5 0 6 5L40 43M24 46L9 55q0 5 6 5l15-11M40 46l15 9q0 5-6 5L34 49"/><path d="M27 39l2-7q3-3 6 0l2 7"/><rect x="22" y="39" width="20" height="10" rx="5"/><path d="M23 44h18"/></g>',
+bulb:'<path d="M18 9q0-6 14-6t14 6v15H18z" fill="#eef1ff" stroke="#8c959e" stroke-width="1.5"/><path d="M18 24h28l-7 15H25z" fill="#fff" stroke="#8c959e" stroke-width="1.5"/><path d="M27 27l2 9M32 27v9M37 27l-2 9" stroke="#b9c0c7" stroke-width="1.5"/><rect x="25" y="39" width="14" height="6" fill="#aab1b9"/><path d="M25 45h14l8 9v8H17v-8z" fill="#fff" stroke="#8c959e" stroke-width="1.5"/><path d="M36 51v7M39 51v7" stroke="#8c959e" stroke-width="1.5"/>',
+sw:'<rect x="15" y="2" width="34" height="60" rx="1.5" fill="#f4f4f4" stroke="#8c959e" stroke-width="1.2"/><path d="M20 7h24l2 50H18z" fill="#fff" stroke="#aab1b9"/><path d="M18 57l3-4h22l3 4z" fill="#d5d9de"/>',
+sock:'<rect x="6" y="4" width="52" height="56" rx="3" fill="#fff" stroke="#8c959e" stroke-width="2"/><g fill="#3d444d"><circle cx="32" cy="17" r="6.5"/><circle cx="32" cy="27" r="4.5"/><circle cx="19" cy="44" r="5"/><circle cx="45" cy="44" r="5"/></g>'};
+ART.tube='<rect x="4" y="25" width="56" height="14" rx="7" fill="#fff" stroke="#444" stroke-width="3.5"/><rect x="1" y="21" width="8" height="22" rx="2" fill="#444"/><rect x="55" y="21" width="8" height="22" rx="2" fill="#444"/>';
+ART.ac='<rect x="3" y="10" width="58" height="26" rx="6" fill="#fff" stroke="#444" stroke-width="3.5"/><path d="M11 29h42" stroke="#444" stroke-width="3.5" stroke-linecap="round"/><path d="M16 43q4 5 0 10M32 43q4 5 0 10M48 43q4 5 0 10" fill="none" stroke="#2b9bf0" stroke-width="3.5" stroke-linecap="round"/>';
+ART.earth='<path d="M32 6v24M8 30h48M17 41h30M26 52h12" stroke="#1f8f4e" stroke-width="5" stroke-linecap="round" fill="none"/>';
+ART.inv='<rect x="3" y="12" width="58" height="38" rx="6" fill="#fff" stroke="#444" stroke-width="3.5"/><path d="M11 31q5-11 10 0t10 0 10 0 10 0" fill="none" stroke="#2b9bf0" stroke-width="3.5" stroke-linecap="round"/><path d="M14 56h8M42 56h8" stroke="#444" stroke-width="3.5" stroke-linecap="round"/>';
+var CC={Red:'#d62828',Black:'#2b2b2b',Yellow:'#f2c200',Blue:'#1f5fbf',White:'#f7f7f7',Green:'#1f9d55'};
+ART.mcb='<rect x="19" y="3" width="26" height="58" rx="3" fill="#f4f6f8" stroke="#555" stroke-width="2.5"/><rect x="23" y="11" width="18" height="7" fill="#d62828"/><rect x="25" y="24" width="14" height="16" rx="2" fill="#555"/><rect x="27" y="26" width="10" height="6" rx="1" fill="#8a8f95"/><circle cx="32" cy="8" r="0" /><circle cx="32" cy="50" r="4" fill="#fff" stroke="#555" stroke-width="2"/><path d="M30 50h4" stroke="#555" stroke-width="1.5"/>';
+ART.iso='<rect x="8" y="3" width="48" height="58" rx="3" fill="#f4f6f8" stroke="#555" stroke-width="2.5"/><path d="M32 3v58" stroke="#aab1b9" stroke-width="1.5"/><rect x="14" y="21" width="36" height="17" rx="2" fill="#222"/><path d="M32 21v17" stroke="#888" stroke-width="1.5"/><circle cx="20" cy="49" r="4" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="44" cy="49" r="4" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="20" cy="11" r="3" fill="#888"/><circle cx="44" cy="11" r="3" fill="#888"/>';
+ART.reg='<rect x="12" y="3" width="40" height="58" rx="4" fill="#fff" stroke="#666" stroke-width="2.5"/><path d="M32 13c-4-4-9-2-8 2M32 13c4-4 9-2 8 2M32 13c-4 4-9 2-8-2M32 13c4 4 9 2 8-2" fill="none" stroke="#666" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="40" r="13" fill="#fff" stroke="#666" stroke-width="2.5"/><path d="M32 40v-8" stroke="#666" stroke-width="3" stroke-linecap="round"/>';
+ART.inv='<rect x="1" y="30" width="29" height="26" rx="5" fill="#3a3a3a"/><circle cx="23" cy="47" r="4" fill="none" stroke="#ccc" stroke-width="1.5"/><rect x="6" y="36" width="12" height="3" rx="1" fill="#999"/><rect x="33" y="20" width="30" height="37" rx="3" fill="#1a1a1a"/><rect x="31" y="14" width="34" height="9" rx="2" fill="#d62828"/><rect x="38" y="9" width="4" height="6" fill="#aaa"/><rect x="54" y="9" width="4" height="6" fill="#aaa"/><rect x="38" y="30" width="20" height="8" fill="#e5e5e5"/>';
+ART.coil=function(c){c=CC[c]||'#d62828';var r='';[[27,21],[22,16.500],[17,12],[12,7.500]].forEach(function(a){r+='<ellipse cx="30" cy="30" rx="'+a[0]+'" ry="'+a[1]+'" fill="none" stroke="#333" stroke-width="6.500"/>'});[[27,21],[22,16.500],[17,12],[12,7.500]].forEach(function(a){r+='<ellipse cx="30" cy="30" rx="'+a[0]+'" ry="'+a[1]+'" fill="none" stroke="'+c+'" stroke-width="3.800"/>'});return '<g transform="rotate(-12 30 30)">'+r+'</g><path d="M50 40Q58 46 52 56L58 60" fill="none" stroke="#333" stroke-width="6.500" stroke-linecap="round"/><path d="M50 40Q58 46 52 56L58 60" fill="none" stroke="'+c+'" stroke-width="3.800" stroke-linecap="round"/><path d="M58 60l3 2" stroke="#c77a2a" stroke-width="3" stroke-linecap="round"/>'};
+ART.tape=function(c){c=CC[c]||'#2b2b2b';return '<path d="M8 40q-6 18 8 20h20v-8H20q-4-4 0-10z" fill="'+c+'" stroke="#333" stroke-width="2"/><ellipse cx="32" cy="30" rx="27" ry="25" fill="'+c+'" stroke="#333" stroke-width="2.5"/><ellipse cx="32" cy="30" rx="12" ry="11" fill="#d9b87c" stroke="#333" stroke-width="2"/><ellipse cx="32" cy="30" rx="8" ry="7" fill="#fff" stroke="#333" stroke-width="1.5"/>'};
+ART.holder='<g transform="translate(32 32) scale(1.8) translate(-32 -53.5)"><path d="M25 45h14l8 9v8H17v-8z" fill="#fff" stroke="#8c959e" stroke-width="1.5"/><path d="M36 51v7M39 51v7" stroke="#8c959e" stroke-width="1.5"/></g>';
+ART.ind='<rect x="15" y="2" width="34" height="60" rx="1.5" fill="#f4f4f4" stroke="#8c959e" stroke-width="1.8"/><rect x="20" y="7" width="24" height="50" fill="#fff" stroke="#aab1b9"/><circle cx="32" cy="32" r="10" fill="#ffd9d9"/><circle cx="32" cy="32" r="6" fill="#e02424" stroke="#8b1111" stroke-width="1.5"/><circle cx="30" cy="30" r="1.8" fill="#fff"/>';
+ART.con='<circle cx="32" cy="32" r="28" fill="#fff" stroke="#666" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="#fff3b0" stroke="#aab1b9" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="#ffd633"/>';
+ART.rose='<circle cx="32" cy="32" r="27" fill="#fff" stroke="#8c959e" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="#f4f4f4" stroke="#aab1b9" stroke-width="2"/><circle cx="25" cy="32" r="3" fill="#3d444d"/><circle cx="39" cy="32" r="3" fill="#3d444d"/>';
+ART.screw='<circle cx="32" cy="14" r="11" fill="#d5d9de" stroke="#555" stroke-width="3"/><path d="M32 7v14M25 14h14" stroke="#555" stroke-width="3"/><path d="M27 25h10v28l-5 9-5-9z" fill="#aab1b9" stroke="#555" stroke-width="2"/><path d="M24 34l16-5M24 43l16-5M25 52l14-5" stroke="#555" stroke-width="2.5"/>';
+ART.plug='<g fill="#fff" stroke="#555" stroke-width="2.5" stroke-linejoin="round"><path d="M20 4h24v7H20z"/><path d="M23 11h18v36l-6 13h-6l-6-13z"/></g><path d="M32 30v30M23 20l-5 4 5 4M41 20l5 4-5 4M23 34l-5 4 5 4M41 34l5 4-5 4" fill="none" stroke="#555" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+ART.tie='<g transform="translate(11 4) rotate(-32 0 7)"><path d="M-5 13h10v50h-10z" fill="#f3f5f6" stroke="#6b737d" stroke-width="1.8"/><path d="M-4 20h8M-4 25h8M-4 30h8M-4 35h8M-4 40h8M-4 45h8M-4 50h8M-4 55h8" stroke="#9aa3ab" stroke-width="1.6"/><rect x="-9" y="0" width="18" height="15" rx="3" fill="#fbfbf6" stroke="#6b737d" stroke-width="2"/><path d="M-5 4h10v7h-10z" fill="#4a4f55"/><path d="M-3 6h6v5h-6z" fill="#fbfbf6"/></g><g transform="translate(30 4) rotate(-32 0 7)"><path d="M-5 13h10v50h-10z" fill="#f3f5f6" stroke="#6b737d" stroke-width="1.8"/><path d="M-4 20h8M-4 25h8M-4 30h8M-4 35h8M-4 40h8M-4 45h8M-4 50h8M-4 55h8" stroke="#9aa3ab" stroke-width="1.6"/><rect x="-9" y="0" width="18" height="15" rx="3" fill="#fbfbf6" stroke="#6b737d" stroke-width="2"/><path d="M-5 4h10v7h-10z" fill="#4a4f55"/><path d="M-3 6h6v5h-6z" fill="#fbfbf6"/></g>';
+ART.db='<rect x="27" y="6" width="36" height="52" rx="2" fill="#fff" stroke="#6b737d" stroke-width="2"/><rect x="31" y="10" width="28" height="44" fill="#f1f3f4" stroke="#aab1b9"/><rect x="33" y="17" width="10" height="8" fill="#222"/><path d="M38 17v8" stroke="#fff" stroke-width="1.5"/><path d="M44.5 17v3" stroke="#1f9d55" stroke-width="1.5"/><path d="M44.5 22v3" stroke="#d62828" stroke-width="1.5"/><rect x="33" y="31" width="10" height="8" fill="#222"/><path d="M38 31v8" stroke="#fff" stroke-width="1.5"/><path d="M44.5 31v3" stroke="#1f9d55" stroke-width="1.5"/><path d="M44.5 36v3" stroke="#d62828" stroke-width="1.5"/><rect x="46" y="17" width="10" height="8" fill="#222"/><path d="M51 17v8" stroke="#fff" stroke-width="1.5"/><path d="M57.5 17v3" stroke="#1f9d55" stroke-width="1.5"/><path d="M57.5 22v3" stroke="#d62828" stroke-width="1.5"/><rect x="46" y="31" width="10" height="8" fill="#222"/><path d="M51 31v8" stroke="#fff" stroke-width="1.5"/><path d="M57.5 31v3" stroke="#1f9d55" stroke-width="1.5"/><path d="M57.5 36v3" stroke="#d62828" stroke-width="1.5"/><rect x="36" y="44" width="18" height="7" fill="#ffd500"/><path d="M39 45l2.5 5h-5z" fill="#222"/><path d="M27 6L2 2v60l25-4z" fill="#f7f8f9" stroke="#6b737d" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="15" width="8" height="14" fill="#fff" stroke="#222" stroke-width="1.8"/><rect x="6" y="35" width="8" height="14" fill="#fff" stroke="#222" stroke-width="1.8"/><rect x="16" y="15" width="8" height="14" fill="#fff" stroke="#222" stroke-width="1.8"/><rect x="16" y="35" width="8" height="14" fill="#fff" stroke="#222" stroke-width="1.8"/><rect x="2" y="29" width="3" height="7" fill="#222"/>';
+ART.sheet='<circle cx="32" cy="32" r="29" fill="#fff" stroke="#6b737d" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="#d9dce1" stroke="#6b737d" stroke-width="3"/><circle cx="11" cy="32" r="4" fill="#3d444d"/><circle cx="53" cy="32" r="4" fill="#3d444d"/>';
+ART.fansheet='<circle cx="32" cy="32" r="30" fill="#fff" stroke="#6b737d" stroke-width="2.5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#c3c9cf"/><circle cx="32" cy="32" r="19" fill="none" stroke="#aab1b9" stroke-width="1.2"/><circle cx="32" cy="32" r="7.5" fill="none" stroke="#7d858e" stroke-width="1.6"/><circle cx="32" cy="32" r="11" fill="none" stroke="#7d858e" stroke-width="1.6"/><circle cx="32" cy="32" r="14.5" fill="none" stroke="#7d858e" stroke-width="1.6"/><path d="M32 15v13M32 36v13M15 32h13M36 32h13" stroke="#7d858e" stroke-width="2"/><circle cx="32" cy="32" r="4.5" fill="#fff" stroke="#6b737d" stroke-width="1.6"/><g fill="#fff" stroke="#3d444d" stroke-width="1.6"><rect x="5" y="30" width="7" height="4" rx="2"/><rect x="52" y="30" width="7" height="4" rx="2"/></g>';
+ART.surf='<circle cx="32" cy="32" r="29" fill="#d9dce1" stroke="#6b737d" stroke-width="3"/><circle cx="32" cy="32" r="21" fill="#fff" stroke="#aab1b9" stroke-width="2"/>';
+function rowIcon(n){
+if(n==='Fan Sheet')return art('fansheet',24)+' ';if(n==='Bulb Holder Sheet')return art('sheet',24)+' ';
+if(n.indexOf('DB Box')===0)return art('db',24)+' ';
+if(n.indexOf('Cable Tie')===0)return art('tie',24)+' ';
+if(n.indexOf('Wall Plug')===0)return art('plug',24)+' ';
+if(n==='Screw')return art('screw',24)+' ';
+if(n==='Indicator')return art('ind',24)+' ';if(n==='Bulb Holder')return art('holder',24)+' ';if(n==='Ceiling Rose')return art('rose',24)+' ';var c=(n.match(/Red|Black|Yellow|Blue|White|Green/)||[])[0];
+if(/^MCB/.test(n))return art('mcb',24)+' ';if(/^Isolator/.test(n))return art('iso',24)+' ';if(/^Fan Regulator/.test(n))return art('reg',24)+' ';
+if(/^Wire /.test(n))return art('coil',24,0,c)+' ';if(/^Tape Roll/.test(n))return art('tape',24,0,c)+' ';return ''}
+function art(k,w,t,col){var g=typeof ART[k]==='function'?ART[k](col):ART[k];return '<svg class="art" aria-hidden="true" viewBox="0 0 64 64" width="'+w+'" height="'+w+'" style="vertical-align:middle">'+g+(t?'<text x="32" y="35" text-anchor="middle" font-size="11" fill="#444">'+t+'</text>':'')+'</svg>'}
+var BALC='<g fill="#111"><rect x="0" y="0" width="64" height="7" rx="1"/><path d="M2 9h60v6l-4 7H6l-4-7z"/></g><circle cx="14" cy="17" r="3.200" fill="#fff"/><path d="M14 25v9M11 25l-3 7M17 25l3 7" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="17" r="3.200" fill="#fff"/><path d="M32 25v9M29 25l-3 7M35 25l3 7" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="17" r="3.200" fill="#fff"/><path d="M50 25v9M47 25l-3 7M53 25l3 7" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>';
+function ic(c){if(c==='balcony')return '<svg viewBox="0 0 64 36" width="32" height="18" style="vertical-align:middle;flex:none" aria-hidden="true">'+BALC+'</svg>';var m={'fa-fan':'fan','fa-lightbulb':'bulb','fa-grip-lines':'tube','fa-snowflake':'ac','fa-circle-dot':'con','fa-certificate':'surf'};if(m[c])return art(m[c],20);
+if(c==='fa-toggle-on')return plate(12,.17);if(c==='fa-plug')return plate3(.24);return '<i class="fa-solid '+c+'"></i>'}
+var T=[{k:'bed',n:'Bedroom',i:'fa-bed'},{k:'hall',n:'Hall',i:'fa-couch'},{k:'kit',n:'Kitchen',i:'fa-kitchen-set'},{k:'bath',n:'Bathroom',i:'fa-shower'},{k:'toi',n:'Store Room',i:'fa-door-closed'},{k:'oth',n:'Balcony',i:'balcony'}];
+var I=[{k:'board',n:'Switch Board',i:'fa-toggle-on'},{k:'fan',n:'Fan',i:'fa-fan'},{k:'bulb',n:'Bulb',i:'fa-lightbulb'},{k:'tube',n:'Tube Light',i:'fa-grip-lines'},{k:'con',n:'Concealed Light',i:'fa-circle-dot'},{k:'surf',n:'Surface Light',i:'fa-certificate',only:'oth'},{k:'ac',n:'AC Point',i:'fa-snowflake'},{k:'gey',n:'Geyser',i:'fa-hot-tub-person',only:'bath'},{k:'pump',n:'Water Pump',i:'fa-droplet',only:'bath'}];
+var DY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var P={name:'',phone:'',biz:'',email:'',photo:'',rem:null};
+var S={v:'dash',cust:'',site:'',cph:'',counts:{bed:1,hall:1,kit:1,bath:1,toi:1,oth:1},data:{},rooms:[],cur:0,jobs:[],editId:null,earth:true,inv:false,msg:'',del:null,q:'',t:{on:false,sec:0},rd:{t:'',tm:''}};
+try{var sv=JSON.parse(localStorage.getItem('ee_v2')||'null');if(sv){P=Object.assign(P,sv.P||{});S.jobs=sv.jobs||[]}}catch(e){}
+P.phone=cleanPhone(P.phone);
+function save(){try{localStorage.setItem('ee_v2',JSON.stringify({P:P,jobs:S.jobs}))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var VW=['dash','prof','set','info','rooms','items','opts','final'];
+function route(){var h=location.hash.slice(1),v=VW.indexOf(h)>=0?h:'dash';S.prev=S.v;S.v=v;S.msg='';S.del=null;S.pop=false;S.dd='';S.anim=true;S.d=null;if(v==='items'){build();if(S.jump!=null){S.cur=S.jump;S.msg=shortMsg(S.rooms[S.cur]);S.sh=true;S.jump=null}}draw();window.scrollTo(0,0)}
+function calcFinal(){if(document.getElementById('calc'))return;for(var i=0;i<S.rooms.length;i++)if(shortMsg(S.rooms[i])){S.jump=i;return go('items')}var h=location.hash,d=document.createElement('div');d.id='calc';d.className='np';d.setAttribute('role','status');d.innerHTML='<div><i></i><b>Calculating the material…</b></div>';document.body.appendChild(d);setTimeout(function(){d.remove();if(location.hash===h)go('final')},2000)}
+function go(v){if((location.hash.slice(1)||'dash')===v)route();else location.hash=v}
+function back(){if(S.prev&&S.prev!==S.v)history.back();else go('dash')}
+function nextRooms(){if(T.some(function(t){return S.counts[t.k]>0}))return go('items');var e=document.getElementById('need');if(e)e.textContent='Please select at least one room.'}
+function capFirst(el){var v=el.value,n=v.charAt(0).toUpperCase()+v.slice(1);if(n!==v){var c=el.selectionStart;el.value=n;el.setSelectionRange(c,c)}return n}
+/* mobile: sirf 10 digit store hote hain, +91 dikhate waqt judta hai */
+function cleanPhone(v){var raw=String(v||'').trim(),d=raw.replace(/\D/g,'');if(/^\+\s*91/.test(raw))d=d.slice(2);else if(d.length>=12&&d.indexOf('91')===0)d=d.slice(2);else if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);return d.slice(0,10)}
+function fmtPhone(v){return /^\d{10}$/.test(v)?'+91 '+v:String(v||'')}
+function digits10(el){var v=cleanPhone(el.value);if(v!==el.value)el.value=v;return v}
+function phoneErr(v){if(!v)return 'Please enter the mobile number.';if(v.length!==10)return 'Mobile number must be exactly 10 digits.';if(!/^[6-9]/.test(v))return 'Enter a valid mobile number (it must start with 6, 7, 8 or 9).';return ''}
+/* naam ki jaanch: English ya Hindi akshar, ulta-seedha type kiya hua reject */
+function nameErr(v){var n=String(v||'').replace(/[\u200c\u200d]/g,'').trim().replace(/\s+/g,' ');
+if(!n)return 'Please enter the name.';
+if(/[0-9\u0966-\u096f]/.test(n))return 'Name cannot contain numbers.';
+if(!/^[A-Za-z\u0900-\u0963\u0971-\u097f .'&-]+$/.test(n))return 'Name cannot contain symbols like @ # $ % _.';
+var w=n.split(/[ .'&-]+/).filter(Boolean),bad='This does not look like a real name. Please check the spelling.';
+if(!w.some(function(x){return x.length>1}))return 'Please enter the full name.';
+for(var i=0;i<w.length;i++){var x=w[i],l=x.toLowerCase();
+if(/(.)\1\1/.test(l))return bad;
+if(/^[a-z]+$/.test(l)){if(/^(dr|mr|mrs|ms|md|sh|st|jr|sr)$/.test(l)||l.length===1)continue;
+if(!/[aeiouy]/.test(l)||/[^aeiouy]{5}/.test(l)||/qwer|wert|asdf|sdfg|dfgh|fghj|ghjk|hjkl|zxcv|xcvb|cvbn/.test(l))return bad}
+else if(!/^[\u0904-\u0939\u0950\u0958-\u0961\u0972-\u097f][\u0900-\u0963\u0971-\u097f]*$/.test(x))return bad}
+return ''}
+function showErr(id,m){var e=document.getElementById(id);if(e)e.textContent=m;var n=document.getElementById('need');if(!m&&n)n.textContent=''}
+function infoErr(){return nameErr(S.cust)||(String(S.site||'').trim()?'':'Please enter the site address.')||phoneErr(S.cph)}
+function nextInfo(){var m=infoErr();if(!m)return go('rooms');showErr('eName',nameErr(S.cust));showErr('eSite',String(S.site||'').trim()?'':'Please enter the site address.');showErr('ePhone',phoneErr(S.cph));showErr('need',m==='Please enter the name.'?'Please fill in all three fields correctly.':'Please correct the fields marked in red.')}
+function newJob(){S.cust='';S.site='';S.cph='';S.counts={bed:1,hall:1,kit:1,bath:1,toi:1,oth:1};S.data={};S.earth=true;S.inv=false;S.editId=null;S.cur=0;go('info')}
+function openJob(id){var j=S.jobs.filter(function(x){return x.id===id})[0];if(!j)return;S.cust=j.cust;S.site=j.site||'';S.cph=cleanPhone(j.cph);S.counts=Object.assign({toi:0},j.counts);S.data=JSON.parse(JSON.stringify(j.data));S.earth=j.earth!==false;S.inv=j.inv!==false;S.editId=id;S.cur=0;build();go('final')}
+function cnt(k,d){S.counts[k]=Math.max(0,Math.min(20,S.counts[k]+d));draw()}
+function build(){S.rooms=[];T.forEach(function(t){for(var i=1;i<=S.counts[t.k];i++){var id=t.k+i;S.rooms.push({id:id,n:t.n+(S.counts[t.k]>1?' '+i:''),i:t.i});if(!S.data[id]){var nd=S.data[id]={};I.forEach(function(x){if(t.k==='oth'?/^(bulb|con|surf)$/.test(x.k):!x.only||x.only===t.k)nd[x.k]=0})}var od=S.data[id];if(od.pow){var om=mods(id);for(var q=0;q<od.pow;q++)om.push(3);od.mods=om;od.board=om.length;delete od.pow}
+if(t.k==='oth'){var d=S.data[id];S.data[id]={bulb:d.bulb||0,con:d.con||0,surf:d.surf||0,no:d.no||{}}}}});if(S.cur>=S.rooms.length)S.cur=0}
+function chg(id,k,d){if(S.busy)return;S.msg='';var o=S.data[id],was=o[k]||0;
+function go1(){S.busy=0;if(d>0&&o.no)delete o.no[k];o[k]=Math.max(0,Math.min(99,was+d));S.nb=(k==='board'&&o[k]>was)?id+':'+was:'';if(k==='board'&&o.mods)o.mods.length=Math.min(o.mods.length,o[k]);draw()}
+if(k==='board'&&d<0&&was>0){var els=document.querySelectorAll('#rm .md[data-b]'),el=els[els.length-1];if(el){S.busy=1;el.classList.add('cl');setTimeout(go1,260);return}}
+go1()}
+var MD=[4,6,8,12,18];
+/* 3 Modular वाले बोर्ड = पावर बोर्ड, बाकी स्विच बोर्ड */
+function room(id){var o=Object.assign({},S.data[id]||{}),p=mods(id).filter(function(v){return v===3}).length;o.board=(o.board||0)-p;o.pow=p;return o}
+function mods(id){var o=S.data[id]||{},m=[];for(var i=0;i<(o.board||0);i++)m.push((o.mods||[])[i]||0);return m}
+function stepMod(id,i,d){var a=[0].concat(MD),m=mods(id),v=m[i]||0,n=v;
+if(d>0){for(var k=0;k<a.length;k++)if(a[k]>v){n=a[k];break}}else{for(var k=a.length-1;k>=0;k--)if(a[k]<v){n=a[k];break}}
+m[i]=n;S.data[id].mods=m;S.msg='';draw()}
+/* बोर्ड का SVG: हर खाना 2 Module */
+var LY={2:[1,1],4:[2,1],6:[3,1],8:[2,2],12:[3,2],18:[3,3]};
+/* सब बोर्ड एक ही पैमाने पर: 6/12/18 की चौड़ाई बराबर, 8/12 की ऊँचाई बराबर */
+var PS=.24;
+function frame(label,W,H,body,ph,k){k=k||1;return '<svg class="pl" role="img" aria-label="'+label+'" viewBox="0 0 '+W+' '+H+'" width="'+(W*PS*k)+'" height="'+(H*PS*k)+'"'+' style="--w:'+(W*k)+';--h:'+(H*k)+(ph?';opacity:.35':'')+'"><rect x="1.5" y="1.5" width="'+(W-3)+'" height="'+(H-3)+'" rx="5" fill="#6b737d" stroke="#555c65" stroke-width="3"/><rect x="11" y="11" width="'+(W-22)+'" height="'+(H-22)+'" rx="4" fill="#d9dce1"/>'+body+'</svg>'}
+function plate(n,w,ph){var l=LY[n]||LY[6],c=l[0],r=l[1],o='';
+for(var y=0;y<r;y++)for(var x=0;x<c;x++)o+='<rect x="'+(16+x*35)+'" y="'+(16+y*35)+'" width="30" height="30" fill="#fff" stroke="#222" stroke-width="3"/>';
+return frame(n+' Module board',c*35+27,r*35+27,o,ph)}
+/* 3 Module पावर बोर्ड: बड़ा खाना (सॉकेट) + पतला खाना (स्विच) */
+function plate3(){return frame('3 Module power board',84,62,'<rect x="17" y="16" width="30" height="30" fill="#fff" stroke="#222" stroke-width="3"/><rect x="52" y="16" width="15" height="30" fill="#fff" stroke="#222" stroke-width="3"/>',0,1.35)}
+function ddTog(k){S.dd=S.dd===k?'':k;S.nb='';draw()}
+function pickMod(id,i,v){var m=mods(id);m[i]=v;S.data[id].mods=m;S.dd='';S.msg='';draw()}
+function modHtml(id){return mods(id).map(function(v,i){var k=id+':'+i,nw=S.nb===k,open=S.dd===k;return '<div class="row md'+(nw?' nw':'')+'" data-b="1"><span><span class="ri">'+(v===3?plate3():plate(v||6,0,!v))+'</span> Board '+(i+1)+'</span><button class="dd" aria-expanded="'+open+'" onclick="ddTog(\''+k+'\')">'+(v===3?'Power Board':v?v+' Modular':'Select')+'</button></div>'+(open?'<div class="pop" onclick="if(event.target===this)ddTog(\''+k+'\')"><div class="card" role="dialog" aria-label="Board '+(i+1)+'"><h3>Board '+(i+1)+'</h3><div class="ddl"><button class="'+(v===3?'a':'')+'" onclick="pickMod(\''+id+'\','+i+',3)">'+plate3()+'3 Modular (Power Board)</button>'+MD.map(function(n){return '<button class="'+(n===v?'a':'')+'" onclick="pickMod(\''+id+'\','+i+','+n+')">'+plate(n)+n+' Modular</button>'}).join('')+'</div></div></div>':'')}).join('')}
+/* तार का अंदाज़ा (मीटर में) - अपने हिसाब से ये नंबर बदल सकते हैं */
+var WR={bundle:90,supply:10,board:5,pow:10,point:8,inv:10,ac:15,gey:10,pump:25},TP=['Black','Red','White','Blue','Yellow'];
+function wires(){var gy=0,pm=0,pw=0,red=0,pt=0,inv=0,ac=0,gr=0;
+S.rooms.forEach(function(r){var raw=S.data[r.id]||{},o=room(r.id);if(!I.some(function(x){return raw[x.k]}))return;
+var n=(o.fan||0)+(o.bulb||0)+(o.tube||0)+(o.con||0)+(o.surf||0),m=WR.supply+(o.board||0)*WR.board;pw+=(o.pow||0)*WR.pow;gy+=(o.gey||0)*WR.gey;pm+=(o.pump||0)*WR.pump;
+red+=m;pt+=n*WR.point;if(S.inv)inv+=WR.inv;ac+=(o.ac||0)*WR.ac;gr+=WR.supply+n*WR.point});
+var w=[['1.5','Red',red],['1.5','Black',red],['1.5','Yellow - Point',pt],['1.5','Blue - Point Neutral',pt],['1.5','White - Inverter Line',inv],['2.5','Red - Power',pw],['2.5','Black - Power',pw],['2.5','Red - Geyser',gy],['2.5','Black - Geyser',gy],['2.5','Red - Pump',pm],['2.5','Black - Pump',pm],['2.5','Red - AC',ac],['2.5','Black - AC',ac]];
+if(S.earth)w.push(['1.5','Green - Earthing',gr],['2.5','Green - Power Earthing',pw],['2.5','Green - Geyser Earthing',gy],['2.5','Green - Pump Earthing',pm],['2.5','Green - AC Earthing',ac]);
+/* एक ही साइज़ और रंग का तार एक लाइन में */
+var m={};w.forEach(function(x){if(!x[2])return;var k='Wire '+x[0]+' mm '+x[1].split(' - ')[0];m[k]=(m[k]||0)+x[2]});
+return Object.keys(m).map(function(k){return[k,Math.ceil(m[k]/WR.bundle)]})}
+function setEarth(v){S.earth=v;S.msg='';draw()}
+/* बोर्ड में कौन-सी चीज़ कितने Module जगह लेती है */
+var MS={sw:1,reg:2,ind:1,sock:2};
+function shortMsg(r){if(kind(r.id)==='oth')return '';var o=S.data[r.id]||{},m=mods(r.id).filter(function(v){return v!==3}),sw=(o.fan||0)+(o.bulb||0)+(o.tube||0)+(o.con||0)+(o.surf||0);
+if(m.indexOf(0)>=0)return r.n+': select the module size of every switch board.';
+var free=m.reduce(function(a,v){return a+v},0)-sw*MS.sw-(o.fan||0)*MS.reg-m.length*MS.ind;
+return free<0?r.n+': switch board is short by '+(-free)+' module(s). Add a bigger board.':''}
+function stopShort(i){S.cur=i;S.msg=shortMsg(S.rooms[i]);S.sh=true;draw()}
+function fit(){var f={sw:0,sock:0,warn:[]};
+S.rooms.forEach(function(r){var o=S.data[r.id]||{},m=mods(r.id).filter(function(v){return v!==3}),sw=(o.fan||0)+(o.bulb||0)+(o.tube||0)+(o.con||0)+(o.surf||0);f.sw+=sw;
+var free=m.reduce(function(a,v){return a+v},0)-sw*MS.sw-(o.fan||0)*MS.reg-m.length*MS.ind;
+var w=shortMsg(r);if(w)f.warn.push(w);
+if(free>0){var k=Math.floor(free/(MS.sock+MS.sw));f.sock+=k;f.sw+=k}});
+return f}
+function autoItems(){var t=totals(),g={board:[],pow:[],gey:[],pump:[],fan:[],bulb:[],ac:[],gen:[]};if(!sum(t))return g;
+var f=fit();g.warn=f.warn;
+if(t.board)g.board.push(['Indicator',t.board]);
+if(f.sw)g.board.push(['Switch 6A',f.sw]);
+if(f.sock)g.board.push(['Socket 6A',f.sock]);
+if(t.pow)g.pow.push(['Board 3 Module',t.pow],['Switch 16A',t.pow],['Socket 16A',t.pow],['MCB 16A',t.pow]);
+if(t.gey){g.gey.push(['Board 3 Module',t.gey],['Switch 16A',t.gey],['Socket 16A',t.gey],['MCB 16A',t.gey])}
+if(t.pump)g.pump.push(['MCB 16A',t.pump]);
+if(t.ac)g.ac.push(['MCB 20A (C-curve)',t.ac]);
+if((t.gey||t.pump)&&!S.earth)g.warn.push('Geyser and water pump must have earthing. Tick Earthing in Extra Wiring.');
+if(t.tube)g.bulb.push(['Ceiling Rose',t.tube]);
+if(t.fan)g.fan.push(['Fan Regulator',t.fan],['Fan Sheet',t.fan]);
+if(t.bulb)g.bulb.push(['Bulb Holder',t.bulb],['Bulb Holder Sheet',t.bulb]);
+wires().forEach(function(w){(w[0].indexOf('Power')>=0?g.pow:w[0].indexOf(' AC')>=0?g.ac:w[0].indexOf('Geyser')>=0?g.gey:w[0].indexOf('Pump')>=0?g.pump:g.gen).push(w)});
+var n=S.rooms.length,all=n+t.pow+t.gey+t.pump+t.ac;g.gen.push(['MCB 6A',n],['DB Box '+(all+2)+' Way',1],['Cable Tie Small (Packet)',1],['Isolator 2 Way',1]);
+/* स्क्रू: होल्डर, ट्यूबलाइट, रोज़, शीट पर 2-2; हर बोर्ड और DB Box पर 4 */
+var sc=2*(t.bulb+t.tube+t.tube+t.bulb+t.fan+t.surf)+4*(t.board+t.pow+t.gey)+4;
+g.gen.push(['Screw',sc],['Wall Plug (Gitti)',sc]);
+TP.forEach(function(c){g.gen.push(['Tape Roll - '+c,1])});
+return g}
+function setOpt(k,v){S[k]=v}
+function kind(id){return id.replace(/\d+$/,'')}
+/* सीधा PDF बनाना: print विंडो के बिना भी काम करता है */
+/* PDF बिल: canvas पर बनता है, इसलिए हिंदी नाम/पता भी सही छपता है */
+function buildPdf(){
+var W=864,H=1222,SC=2,NAVY='#132c4c',BLUE='#1f66e5',ACC='#1d4f91',TX='#111',pages=[],x,cv,y;
+var F='Arial,Helvetica,"Noto Sans Devanagari",sans-serif';
+var d=new Date(),date=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
+function R(a,b,w,h,c){x.fillStyle=c;x.fillRect(a,b,w,h)}
+function font(sz,b){x.font=(b?'bold ':'')+sz+'px '+F}
+/* text, lambi line ho to font chhota ho jata hai */
+function T(t,a,b,sz,bold,col,al,max){t=String(t);font(sz,bold);while(max&&sz>8&&x.measureText(t).width>max)font(--sz,bold);x.fillStyle=col||TX;x.textAlign=al||'left';x.fillText(t,a,b);return x.measureText(t).width}
+function icon(k,a,b){x.save();x.translate(a,b);x.fillStyle=x.strokeStyle=ACC;x.beginPath();
+if(k==='user'){x.arc(9,5,4.5,0,7);x.fill();x.beginPath();x.moveTo(1,18);x.quadraticCurveTo(1,11,9,11);x.quadraticCurveTo(17,11,17,18);x.fill()}
+else if(k==='pin'){x.arc(9,7,7,Math.PI*.85,Math.PI*.15);x.lineTo(9,19);x.fill();x.beginPath();x.arc(9,7,2.6,0,7);x.fillStyle='#fff';x.fill()}
+else{x.lineWidth=4.5;x.lineCap='round';x.moveTo(4,3);x.quadraticCurveTo(3,15,15,15);x.stroke();x.lineWidth=7;x.beginPath();x.moveTo(4,3);x.lineTo(5,6);x.moveTo(12,14.5);x.lineTo(15,15);x.stroke()}
+x.restore()}
+function newPage(){cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;x=cv.getContext('2d');x.scale(SC,SC);R(0,0,W,H,'#fff');pages.push(cv)}
+function header(){R(0,0,W,230,'#f1f5fa');
+var w=String(P.biz||'The Expert Electrical Work').trim().toUpperCase().split(/\s+/),n=Math.ceil(w.length/2),l1=w.slice(0,n).join(' '),l2=w.slice(n).join(' ');
+if(!l2){l2=l1;l1=''}
+if(l1)T(l1,36,61,34,1,NAVY,'left',430);T(l2,36,95,34,1,BLUE,'left',430);
+T('Professional Electrical Services & Solutions',36,113,11.5,0,'#333');
+T('MATERIAL ESTIMATE',828,65,30,1,NAVY,'right');
+x.fillStyle=NAVY;x.beginPath();if(x.roundRect)x.roundRect(680,76,148,26,6);else x.rect(680,76,148,26);x.fill();
+T('Date: '+date,754,94,15,1,'#fff','center');
+R(36,130,792,1,'#c5d0de');R(36,142,4,77,ACC);
+[['user','Electrician: ',P.name||'-',160],['phone','Mobile: ',fmtPhone(P.phone)||'-',187],['pin','Address: ',S.site||'-',214]].forEach(function(a){icon(a[0],53,a[3]-15);var lw=T(a[1],79,a[3],15,0,'#222');T(a[2],79+lw,a[3],18,1,TX,'left',740-lw)});
+T('TOTAL MATERIAL REQUIRED',36,262,18,1,NAVY);R(36,270,792,2,ACC);y=284}
+function thead(){R(36,y,792,29,NAVY);T('S.No.',63,y+20,14,1,'#fff','center');T('Item Description',101,y+20,14,1,'#fff');T('Qty',784,y+20,14,1,'#fff','center');R(91,y,1,29,'#8fa3bd');R(740,y,1,29,'#8fa3bd');y+=29}
+function line(h,alt){if(alt)R(36,y,792,h,'#f4f7fb');x.strokeStyle='#9fb0c6';x.lineWidth=1;[[36,55],[91,649],[740,88]].forEach(function(c){x.strokeRect(c[0],y,c[1],h)})}
+newPage();header();thead();
+var rows=[];Array.prototype.forEach.call(document.querySelector('#app table').rows,function(r,i){if(!i)return;var c=r.cells[1].cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll('svg'),function(v){v.remove()});rows.push([r.cells[0].textContent.trim(),c.textContent.replace(/\s+/g,' ').trim(),r.cells[2].textContent.trim()])});
+rows.forEach(function(r,i){if(y+24>H-60){newPage();y=36;thead()}line(24,i%2);T(r[0],63,y+17,14,0,TX,'center');T(r[1],101,y+17,14,0,TX,'left',625);T(r[2],784,y+17,14,1,TX,'center');y+=24});
+if(y+110>H-48){newPage();y=36}
+T('Note:',36,y+29,14,1);if(autoItems().gen.length)T('Wire quantities are estimates. Check on site before buying.',36,y+48,14,0);
+R(630,y+40,198,1,'#8a97a8');T('Authorized Signatory',729,y+59,15,0,TX,'center');T('Expert Electrician Team',729,y+76,12.5,0,'#222','center');
+pages.forEach(function(p,i){x=p.getContext('2d');R(0,H-40,W,40,'#f1f5fa');T('Page '+(i+1)+' of '+pages.length,36,H-15,13.5,0,'#222');T('Thank you for choosing Expert Electrician!',432,H-15,13.5,0,'#222','center');
+if(P.phone){var w=T(fmtPhone(P.phone),828,H-15,14,0,'#222','right');icon('phone',828-w-24,H-29)}});
+/* har page ki JPEG ko PDF me daalna */
+var o=[],ks=[];o[1]='<< /Type /Catalog /Pages 2 0 R >>';
+pages.forEach(function(p,i){var a=3+3*i,img=atob(p.toDataURL('image/jpeg',0.92).split(',')[1]),s='q 595 0 0 842 0 0 cm /Im Do Q';ks.push(a+' 0 R');
+o[a]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(a+2)+' 0 R >> >> /Contents '+(a+1)+' 0 R >>';
+o[a+1]='<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream';
+o[a+2]='<< /Type /XObject /Subtype /Image /Width '+p.width+' /Height '+p.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>\nstream\n'+img+'\nendstream'});
+o[2]='<< /Type /Pages /Kids ['+ks.join(' ')+'] /Count '+pages.length+' >>';
+var out='%PDF-1.4\n',off=[];for(var i=1;i<o.length;i++){off[i]=out.length;out+=i+' 0 obj\n'+o[i]+'\nendobj\n'}
+var xr=out.length;out+='xref\n0 '+o.length+'\n0000000000 65535 f \n';for(var i=1;i<o.length;i++)out+=('0000000000'+off[i]).slice(-10)+' 00000 n \n';
+out+='trailer\n<< /Size '+o.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+var u=new Uint8Array(out.length);for(var i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}
+function savePdf(){var nm=('Material List '+(S.cust||S.site||'')).trim().replace(/[^A-Za-z0-9 ._-]/g,'')+'.pdf',u;
+try{u=buildPdf()}catch(e){alert('Could not create the PDF: '+e.message);return}
+dlPdf(new Blob([u],{type:'application/pdf'}),nm);
+var e=document.getElementById('dlmsg');if(e){e.className='toast';e.textContent='Download started: '+nm+' (check your Downloads folder)'}}
+/* seedha download, share menu nahi */
+function dlPdf(bl,nm){var url=URL.createObjectURL(bl),a=document.createElement('a');a.href=url;a.download=nm;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(url)},60000)}
+function printList(){var o=document.title;document.title=('Material List '+(S.cust||S.site||'')).trim();try{window.print()}catch(e){savePdf()}setTimeout(function(){document.title=o},500)}
+function sameAs(){var id=S.rooms[S.cur].id;S.data[id]=JSON.parse(JSON.stringify(S.data[kind(id)+'1']));S.msg='';draw()}
+function pick(i){if(i===S.cur)return;var d=i>S.cur?1:-1,w=document.getElementById('rm'),tb=document.querySelector('.tabs');S.msg='';S.cur=i;
+if(tb){var bs=tb.querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].classList.toggle('a',k===i);ctr(tb,true)}
+if(!w){draw();return}
+w.className=d>0?'so-l':'so-r';
+setTimeout(function(){w.className='';w.innerHTML=roomCard(S.rooms[S.cur]);void w.offsetWidth;w.className=d>0?'si-r':'si-l';document.getElementById('nv').innerHTML=navBtns();S.nb=''},170)}
+function ctr(tb,sm){var ab=tb.querySelector('button.a');if(!ab)return;var ar=ab.getBoundingClientRect(),tr=tb.getBoundingClientRect(),to=tb.scrollLeft+(ar.left+ar.width/2)-(tr.left+tr.width/2);if(sm)tb.scrollTo({left:to,behavior:'smooth'});else tb.scrollLeft=to}
+function totals(){var t={pow:0};I.forEach(function(x){t[x.k]=0});S.rooms.forEach(function(r){var o=room(r.id);I.forEach(function(x){t[x.k]+=o[x.k]||0});t.pow+=o.pow});return t}
+function sum(t){var s=0;for(var k in t)s+=t[k];return s}
+function saveJob(){build();var old=S.jobs.filter(function(x){return x.id===S.editId})[0];var j={id:S.editId||Date.now(),cust:S.cust,site:S.site,cph:S.cph,earth:S.earth,inv:S.inv,date:old?old.date:new Date().toISOString(),st:old?old.st:'run',counts:JSON.parse(JSON.stringify(S.counts)),data:JSON.parse(JSON.stringify(S.data)),rooms:S.rooms.length,items:sum(totals())};
+var i=-1;S.jobs.forEach(function(x,n){if(x.id===j.id)i=n});if(i>=0)S.jobs[i]=j;else S.jobs.unshift(j);S.editId=j.id;save();S.msg='Site saved ✓';draw()}
+function delJob(id,e){e.stopPropagation();if(S.del===id){S.jobs=S.jobs.filter(function(x){return x.id!==id});S.del=null;save()}else S.del=id;draw()}
+function tog(id,e){e.stopPropagation();S.jobs.forEach(function(j){if(j.id===id)j.st=j.st==='done'?'run':'done'});save();draw()}
+function saveSet(){var d=S.d,a=nameErr(d.name),b=d.phone?phoneErr(d.phone):'';showErr('eName',a);showErr('ePhone',b);if(a||b)return;
+P.name=d.name.trim().replace(/\s+/g,' ');P.phone=d.phone;P.email=d.email;P.biz=d.biz;save();if(S.prev==='prof'&&S.v==='set')history.back();else go('prof')}
+function pickPhoto(inp){var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);P.photo=c.toDataURL('image/jpeg',0.8);save();draw()};im.src=rd.result};rd.readAsDataURL(f)}
+function delPhoto(){P.photo='';save();draw()}
+function rems(){if(!P.rems){P.rems=P.rem?[P.rem]:[];P.rem=null}return P.rems}
+function remHtml(){var r=rems();if(!r.length)return '<p class="mu">No reminders</p>';var i=(S.ri||0)%r.length,x=r[i];return '<div class="big">'+esc(x.t)+'</div><div class="mu">'+esc(x.tm)+'</div><button class="rdone" onclick="clrRem('+i+')">'+ic('fa-check')+' Done</button>'+(r.length>1?'<div class="mu">'+(i+1)+' / '+r.length+'</div>':'')}
+function popRem(on){S.pop=on;draw();fitPop()}
+/* कीबोर्ड खुलने पर पॉपअप दिखने वाली जगह के बीच में आ जाए */
+function fitPop(){var e=document.querySelector('.pop'),v=window.visualViewport;if(!e||!v)return;e.style.paddingBottom=(Math.max(0,window.innerHeight-v.height-v.offsetTop)+12)+'px'}
+if(window.visualViewport){visualViewport.addEventListener('resize',fitPop);visualViewport.addEventListener('scroll',fitPop)}
+function saveRem(){if(!String(S.rd.t).trim())return;rems().push({t:S.rd.t,tm:S.rd.tm});S.ri=P.rems.length-1;S.rd={t:'',tm:''};S.pop=false;save();draw()}
+function clrRem(i){rems().splice(i,1);S.ri=0;save();draw()}
+/* हर 5 सेकंड में अगला रिमाइंडर */
+setInterval(function(){var e=document.getElementById('remtxt');if(!e||rems().length<2)return;S.ri=((S.ri||0)+1)%P.rems.length;e.innerHTML=remHtml()},5000);
+function fd(d){try{return new Date(d).toLocaleDateString('en-IN')}catch(e){return ''}}
+
+function stepper(a,b,v){return '<div class="st"><button onclick="'+a+'">'+ic('fa-minus')+'</button><b>'+v+'</b><button onclick="'+b+'">'+ic('fa-plus')+'</button></div>'}
+function jobsHtml(){var q=S.q.toLowerCase(),h='',n=0;
+S.jobs.forEach(function(j){if(q&&((j.cust||'')+' '+(j.site||'')).toLowerCase().indexOf(q)<0)return;if(n++>=6)return;
+h+='<div class="cl" onclick="openJob('+j.id+')"><div class="av">'+esc((j.cust||'C').charAt(0))+'</div><div class="t"><b>'+(j.cust?esc(j.cust):(j.site?esc(j.site):'Untitled site'))+'</b><small>'+esc(j.cust?j.site||'':'')+'</small></div><button class="tg '+(j.st==='done'?'d':'')+'" onclick="tog('+j.id+',event)">'+(j.st==='done'?'Done':'In progress')+'</button></div>'});
+return h||'<p class="mu" style="margin:0">No sites found.</p>'}
+function srch(v){S.q=v;var e=document.getElementById('jl');if(e)e.innerHTML=jobsHtml()}
+function chrome(){
+var nv=[['dash','fa-gauge','Dashboard','go(\'dash\')'],['new','fa-circle-plus','New Site','newJob()'],['set','fa-gear','Settings','go(\'set\')']];
+var act=S.v==='dash'?'dash':(S.v==='set'||S.v==='prof')?'set':'new',a='<div class="br"><i class="fa-solid fa-bolt"></i>Expert Electrician</div>';
+nv.forEach(function(x){a+='<button class="'+(x[0]===act?'a':'')+'" onclick="'+x[3]+'">'+ic(x[1])+x[2]+'</button>'});
+document.getElementById('side').innerHTML=a;
+var b=S.v==='dash'?'<div class="srch">'+ic('fa-magnifying-glass')+'<input type="text" placeholder="Search sites" value="'+esc(S.q)+'" oninput="srch(this.value)"></div>':'<button class="ib bk" onclick="back()" aria-label="Back">'+ic('fa-arrow-left')+'</button><div style="flex:1"></div>';
+b+='<div class="who" onclick="go(\'prof\')"><small>Electrician</small><b>'+(P.name?esc(P.name):'Add name')+'</b></div><div class="ib pf" onclick="go(\'prof\')">'+(P.photo?'<img src="'+P.photo+'" alt="">':ic('fa-user'))+'</div>';
+var be=document.getElementById('bar');if(!be.querySelector('input')||S.v!=='dash'||!document.activeElement||document.activeElement.tagName!=='INPUT')be.innerHTML=b}
+function roomCard(r){var h='';
+var fid=kind(r.id)+'1',first=S.rooms.filter(function(x){return x.id===fid})[0],fo=S.data[fid]||{},has=I.some(function(x){return fo[x.k]});
+h+='<div class="card"><div class="ch"><h3>'+ic(r.i)+' '+r.n+'</h3>'+(r.id!==fid&&has?'<button class="tg" onclick="sameAs()">'+ic('fa-copy')+' Same as '+first.n+'</button>':'')+'</div>';
+roomItems(r.id).forEach(function(x){h+='<div class="row"><span><span class="ri">'+ic(x.i)+'</span> '+x.n+'</span>'+stepper('chg(\''+r.id+'\',\''+x.k+'\',-1)','chg(\''+r.id+'\',\''+x.k+'\',1)',S.data[r.id][x.k]||0)+'</div>';if(x.k==='board')h+=modHtml(r.id);});
+return h+'</div>'}
+/* 0 वाली चीज़: या तो गिनती डालें, या "नहीं चाहिए" चुनें */
+function roomItems(id){return I.filter(function(x){return kind(id)==='oth'?/^(bulb|con|surf)$/.test(x.k):!x.only||x.only===kind(id)})}
+function pending(id){var o=S.data[id]||{};return roomItems(id).filter(function(x){return !o[x.k]&&!(o.no&&o.no[x.k])})}
+function skipRest(){var id=S.rooms[S.cur].id,o=S.data[id];o.no=o.no||{};pending(id).forEach(function(x){o.no[x.k]=1});S.msg='';nextRoom()}
+function zeroMsg(){S.sh=false;var id=S.rooms[S.cur].id,l=pending(id).map(function(x){return x.n});S.msg=S.rooms[S.cur].n+': '+(l.length>1?l.length+' items are still 0':l[0]+' is still 0');draw()}
+function nextRoom(){if(pending(S.rooms[S.cur].id).length)return zeroMsg();if(shortMsg(S.rooms[S.cur]))return stopShort(S.cur);if(S.cur<S.rooms.length-1)return pick(S.cur+1);for(var i=0;i<S.rooms.length;i++)if(pending(S.rooms[i].id).length){S.cur=i;return zeroMsg()}else if(shortMsg(S.rooms[i]))return stopShort(i);go('opts')}
+function navBtns(){return (S.msg?'<div class="zm" role="alert"><span>'+S.msg+'</span>'+(S.sh?'':'<button onclick="skipRest()">Skip</button>')+'</div>':'')+'<button class="pill w" onclick="nextRoom()">'+(S.cur<S.rooms.length-1?'Next Room ':'Next ')+ic('fa-arrow-right')+'</button>'}
+function draw(){
+var h='',v=S.v;
+if(v==='dash'){
+var nm=P.name?esc(P.name):'Electrician',J=S.jobs,tot=J.length,dn=J.filter(function(j){return j.st==='done'}).length,rn=tot-dn,mo=0,dc=[0,0,0,0,0,0,0],now=new Date();
+J.forEach(function(j){var d=new Date(j.date);dc[d.getDay()]++;if(d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear())mo++});
+var pc=tot?Math.round(dn*100/tot):0,mx=Math.max.apply(null,dc);
+h+='<div class="hd"><div><h1>Dashboard</h1><p class="sub">Welcome, <b>'+nm+'</b>'+(P.biz?' · '+esc(P.biz):'')+(P.phone?' · '+esc(fmtPhone(P.phone)):'')+'</p></div><div class="btns"><button class="pill" onclick="newJob()">'+ic('fa-plus')+' New Site</button></div></div>';
+h+='<div class="g mid"><div class="card gw"><h3 style="text-align:left">Site Progress</h3><svg viewBox="0 0 200 120"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--bar)" stroke-width="22" stroke-linecap="round" opacity=".5"/><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--pd)" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="'+pc+' 100"/><text x="100" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="var(--tx)">'+pc+'%</text><text x="100" y="106" text-anchor="middle" font-size="11" fill="var(--mu)">completed</text></svg></div><div class="card rem"><h3>Reminders</h3>';
+h+='<button class="ib radd" onclick="popRem(true)" aria-label="Add reminder">'+ic('fa-plus')+'</button><div id="remtxt" aria-live="polite">'+remHtml()+'</div>';
+if(S.pop)h+='<div class="pop" onclick="if(event.target===this)popRem(false)"><div class="card"><h3>New Reminder</h3><input class="in" type="text" aria-label="Reminder" value="'+esc(S.rd.t)+'" oninput="S.rd.t=this.value"><input class="in" type="text" aria-label="Time" placeholder="Time" value="'+esc(S.rd.tm)+'" oninput="S.rd.tm=this.value"><button class="pill w" onclick="saveRem()">Save</button><button class="pill o w" style="margin-top:8px" onclick="popRem(false)">Cancel</button></div></div>';
+h+='</div><div class="card"><h3>Recent Customers / Sites</h3><div id="jl">'+jobsHtml()+'</div></div></div>';
+h+='<div class="g stats"><div class="card stat h"><span>Total Sites</span><b>'+tot+'</b><small>'+mo+' new this month</small></div><div class="card stat"><span>Completed Sites</span><b>'+dn+'</b></div><div class="card stat"><span>Sites In Progress</span><b>'+rn+'</b></div><div class="card stat"><span>Pending Sites</span><b>'+rn+'</b></div></div>';
+
+}else if(v==='prof'){
+h+='<div class="hd"><div><h1>Profile</h1><p class="sub">Your information</p></div><div class="btns"><button class="pill" onclick="go(\'set\')">'+ic('fa-pen')+' Edit Profile</button></div></div><div class="card" style="text-align:center"><div class="pfb">'+(P.photo?'<img src="'+P.photo+'" alt="">':ic('fa-user'))+'</div><h2 style="margin:12px 0 2px">'+(P.name?esc(P.name):'Name not set')+'</h2><div class="mu">'+(P.biz?esc(P.biz):'')+'</div></div><div class="card" style="margin-top:12px">';
+[['fa-phone','Mobile Number',fmtPhone(P.phone)],['fa-envelope','Email',P.email],['fa-store','Shop / Firm',P.biz]].forEach(function(x){h+='<div class="row"><span><span class="ri">'+ic(x[0])+'</span> '+x[1]+'</span><b>'+(x[2]?esc(x[2]):'—')+'</b></div>'});
+h+='</div>';
+}else if(v==='set'){
+if(!S.d)S.d={name:P.name,phone:P.phone,email:P.email,biz:P.biz};var D=S.d;
+h+='<div class="hd"><div><h1>Edit Profile</h1><p class="sub">Change photo, name, number and email</p></div></div><div class="card"><div style="text-align:center;margin-bottom:6px"><div class="pfb">'+(P.photo?'<img src="'+P.photo+'" alt="">':ic('fa-user'))+'</div><label class="pill o" style="cursor:pointer;margin:12px 6px 0 0">'+ic('fa-camera')+' Change Photo<input type="file" accept="image/*" onchange="pickPhoto(this)" style="display:none"></label>'+(P.photo?'<button class="pill o" style="margin-top:12px" onclick="delPhoto()">'+ic('fa-trash')+'</button>':'')+'</div><label>Your Name</label><input class="in" type="text" value="'+esc(D.name)+'" autocapitalize="words" oninput="S.d.name=capFirst(this);showErr(\'eName\',\'\')" placeholder="e.g. Ramesh Kumar"><small class="er" id="eName" role="alert"></small><label>Mobile Number</label><div class="tel"><span class="cc">+91</span><input class="in" type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="Mobile number" placeholder="10 digit number" value="'+esc(D.phone)+'" oninput="S.d.phone=digits10(this);showErr(\'ePhone\',\'\')"></div><small class="er" id="ePhone" role="alert"></small><label>Email</label><input class="in" type="email" value="'+esc(D.email)+'" oninput="S.d.email=this.value" placeholder="name@example.com"><label>Shop / Firm Name (optional)</label><input class="in" type="text" value="'+esc(D.biz)+'" oninput="S.d.biz=this.value" placeholder="e.g. Shree Electricals"><button class="pill w" onclick="saveSet()">'+ic('fa-floppy-disk')+' Save</button>'+(S.msg?'<div class="toast">'+S.msg+'</div>':'')+'</div>';
+}else if(v==='info'){
+h+='<div class="hd"><div><p class="sub stp">1. Site and customer details</p></div></div><div class="card"><label style="margin-top:0">Site / Customer Name</label><input class="in" type="text" value="'+esc(S.cust)+'" autocapitalize="words" oninput="S.cust=capFirst(this);showErr(\'eName\',\'\')"><small class="er" id="eName" role="alert"></small><label>Site Address</label><input class="in" type="text" value="'+esc(S.site)+'" autocapitalize="words" oninput="S.site=capFirst(this);showErr(\'eSite\',\'\')"><small class="er" id="eSite" role="alert"></small><label>Mobile Number</label><div class="tel"><span class="cc">+91</span><input class="in" type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="Mobile number" placeholder="10 digit number" value="'+esc(S.cph)+'" oninput="S.cph=digits10(this);showErr(\'ePhone\',\'\')"></div><small class="er" id="ePhone" role="alert"></small></div><p id="need" role="alert" style="color:#d62828;text-align:center;margin:0 0 8px"></p><button class="pill w" onclick="nextInfo()">Next: Select Rooms '+ic('fa-arrow-right')+'</button>';
+}else if(v==='rooms'){
+h+='<div class="hd"><div><p class="sub stp">2. How many rooms in the house?</p></div></div><div class="card">';
+T.forEach(function(t){h+='<div class="row"><span><span class="ri">'+ic(t.i)+'</span> '+t.n+'</span>'+stepper('cnt(\''+t.k+'\',-1)','cnt(\''+t.k+'\',1)',S.counts[t.k])+'</div>'});
+h+='</div><p id="need" role="alert" style="color:#d62828;text-align:center;margin:0 0 8px"></p><button class="pill w" onclick="nextRooms()">Next: Set Up Items '+ic('fa-arrow-right')+'</button>';
+}else if(v==='items'){
+if(!S.rooms.length)h+='<div class="card">No rooms selected.</div>';
+else{var r=S.rooms[S.cur];
+h+='<div class="hd"><div><p class="sub stp">3. Items in each room</p></div></div><div class="tabs">';
+S.rooms.forEach(function(x,i){h+='<button class="'+(i===S.cur?'a':'')+'" onclick="pick('+i+')">'+ic(x.i)+' '+x.n+'</button>'});
+h+='</div><div id="rm" class="'+(S.slide?(S.slide>0?'si-r':'si-l'):'')+'">'+roomCard(r)+'</div>';S.slide=0;S.nb='';h+='<div id="nv">'+navBtns()+'</div>'}
+}else if(v==='opts'){
+if(!S.rooms.length)build();
+var op=function(k,n){return '<label class="cl" style="margin:0;color:var(--tx)"><input type="checkbox" style="width:22px;height:22px"'+(S[k]?' checked':'')+' onchange="setOpt(\''+k+'\',this.checked)"> '+n+'</label>'};
+h+='<div class="hd"><div><p class="sub stp">4. What else do you want to do?</p></div></div><div class="card">'+op('earth',art('earth',26)+' Earthing (Green wire)')+op('inv',art('inv',26)+' Inverter Wiring (White wire)')+'</div><button class="pill w" onclick="calcFinal()">'+ic('fa-circle-check')+' Create Final List</button>';
+}else{
+if(!S.rooms.length)build();
+var t=totals();
+h+='<div class="hd np"><div><h1>Material List</h1><p class="sub">'+(S.cust?'<b>'+esc(S.cust)+'</b> · ':'')+(S.site?esc(S.site)+' · ':'')+(S.cph?ic('fa-phone')+' '+esc(fmtPhone(S.cph))+' · ':'')+new Date().toLocaleDateString('en-IN')+'</p></div></div>';
+h+='<div class="bill ph"><div class="bh"><div><div class="fm">'+esc(P.biz||P.name||'Expert Electrician')+'</div><div class="ct">'+(P.biz&&P.name?esc(P.name)+' (Electrician)<br>':'')+(P.phone?'Mobile: '+esc(fmtPhone(P.phone))+'<br>':'')+(P.email?esc(P.email):'')+'</div></div><div class="bt"><div class="tt">MATERIAL LIST</div><div class="ct">Date: '+new Date().toLocaleDateString('en-IN')+'</div></div></div><div class="bc"><div><span>Site / Customer</span><b>'+esc(S.cust||'-')+'</b></div><div><span>Address</span><b>'+esc(S.site||'-')+'</b></div><div><span>Mobile</span><b>'+esc(fmtPhone(S.cph)||'-')+'</b></div></div></div>';
+h+='<div class="card np" style="margin-bottom:12px"><div class="mu"><b>Expert Electrician</b>'+(P.name?' · '+esc(P.name):'')+(P.phone?' · '+esc(fmtPhone(P.phone)):'')+(P.biz?' · '+esc(P.biz):'')+'</div></div>';
+h+='<div class="card" style="margin-bottom:12px"><h3>Total Material</h3><table><tr><th class="no">No.</th><th>Item</th><th class="n">Qty</th></tr>';
+var au=autoItems(),no=0,qty={},ico={};
+var add=function(n,q,i){if(!q)return;qty[n]=(qty[n]||0)+q;if(i)ico[n]=i};
+var all=[];S.rooms.forEach(function(r){all=all.concat(mods(r.id))});
+var P3='3 Modular Board';
+add(P3,(t.pow||0)+(t.gey||0),plate3(.5)+' ');
+[2].concat(MD,0).forEach(function(n){add(n?n+' Modular Board':'Modular Board (size not selected)',all.filter(function(v){return v===n}).length,n?plate(n,.3)+' ':ic('fa-toggle-on')+' ')});
+['board','pow','fan','bulb','ac','gey','pump','gen'].forEach(function(k){(au[k]||[]).forEach(function(x){if(x[0]!=='Board 3 Module')add(x[0],x[1])})});
+I.forEach(function(x){if(x.k!=='board'&&x.k!=='pow')add(x.n,t[x.k],ic(x.i)+' ')});
+var row=function(n){if(!qty[n])return;var i=ico[n]||(n.indexOf('Switch ')===0?art('sw',26,n.split(' ')[1])+' ':n.indexOf('Socket ')===0?art('sock',22)+' ':rowIcon(n));h+='<tr><td class="no">'+(++no)+'</td><td>'+i+n+'</td><td class="n"><b>'+qty[n]+'</b></td></tr>';delete qty[n]};
+var grp=function(re){Object.keys(qty).filter(function(n){return re.test(n)}).forEach(row)};
+/* क्रम: बोर्ड, DB, स्विच, सॉकेट, रेगुलेटर, इंडिकेटर, MCB, बल्ब, बाकी, वायर, टेप */
+grp(/Modular Board/);grp(/^DB Box/);grp(/^Switch /);grp(/^Socket /);grp(/^Fan Regulator/);grp(/^Indicator/);grp(/^MCB/);grp(/^Isolator/);
+['Bulb','Bulb Holder','Bulb Holder Sheet','Tube Light','Ceiling Rose','Concealed Light','Surface Light','Fan','Fan Sheet','AC Point','Geyser','Water Pump'].forEach(row);
+Object.keys(qty).filter(function(n){return !/^(Wire|Tape Roll)/.test(n)}).forEach(row);
+wires().forEach(function(w){row(w[0])});grp(/^Tape Roll/);
+h+='</table>'+(au.warn||[]).map(function(w){return '<p style="margin:8px 0 0;color:#b4461a;font-size:14px">'+w+'</p>'}).join('')+(au.gen.length?'<p class="mu" style="margin:8px 0 0">Wire quantities are estimates. Check on site before buying.</p>':'')+'</div>';
+h+='<div class="np"><button class="pill w" onclick="saveJob()">'+ic('fa-floppy-disk')+' Save Site</button>'+(S.msg?'<div class="toast">'+S.msg+'</div>':'')+'<button class="pill o w" onclick="savePdf()">'+ic('fa-file-pdf')+' Save as PDF (A4)</button><div id="dlmsg" role="status"></div><button class="pill o w" onclick="go(\'items\')">'+ic('fa-pen')+' Edit</button></div>';
+}
+var ap=document.getElementById('app');ap.classList.remove('anim');ap.innerHTML=h;if(S.anim){void ap.offsetWidth;ap.classList.add('anim');S.anim=false}var tb2=ap.querySelector('.tabs');if(tb2){if(S.tl!=null){tb2.scrollLeft=S.tl;ctr(tb2,true);S.tl=null}else ctr(tb2,false)}chrome()}
+/* click feedback: screen dobara banne par bhi dikhta rehta hai */
+document.addEventListener('touchstart',function(){},{passive:true});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,.pill,.who,.ib,div.cl');if(!b)return;
+if(navigator.vibrate)try{navigator.vibrate(12)}catch(x){}},true);
+window.addEventListener('hashchange',route);
+(function(){var h0=location.hash.slice(1);if(['dash','prof','set'].indexOf(h0)>=0)S.v=h0;else if(h0)location.replace('#dash')})();
+draw();
+(function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,sp=document.getElementById('splash'),ap=document.getElementById('app');
+if(rm){if(sp)sp.remove();return}
+ap.style.opacity=0;setTimeout(function(){ap.style.opacity='';ap.classList.add('anim')},1500);setTimeout(function(){if(sp)sp.remove()},2400)})();
+</script>
+</body>
+</html>
